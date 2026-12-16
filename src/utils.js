@@ -312,6 +312,10 @@ export function createTlsConfig(params) {
 				enabled: true,
 				public_key: params.pbk,
 				short_id: params.sid,
+				// Xray >= 26.9.8 rejects Reality handshakes without the
+				// X25519MLKEM768 key exchange; mihomo only sends it when
+				// reality-opts.support-x25519mlkem768 is true.
+				support_x25519mlkem768: parseBool(params['support-x25519mlkem768']),
 			};
 		}
 	}
