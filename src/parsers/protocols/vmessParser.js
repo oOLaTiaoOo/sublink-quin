@@ -1,4 +1,4 @@
-import { decodeBase64 } from '../../utils.js';
+import { decodeBase64, stripClientEmailSuffix } from '../../utils.js';
 
 function normalizeArray(value) {
     if (!value) return undefined;
@@ -79,7 +79,7 @@ export function parseVmess(url) {
     }
 
     return {
-        tag: tagOverride || vmessConfig.ps,
+        tag: tagOverride || stripClientEmailSuffix(vmessConfig.ps),
         type: 'vmess',
         server: vmessConfig.add,
         server_port: parseInt(vmessConfig.port),

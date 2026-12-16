@@ -269,6 +269,15 @@ export function parseServerInfo(serverInfo) {
 	return { host, port: parseInt(port) };
 }
 
+// 3x-ui subscription links name nodes "<remark>-<client email>".
+// Strip the trailing client-email segment when the remark follows the
+// "<region>-<H|T|X|W>[-家宽|-ISP]" convention, keeping 家宽/ISP intact.
+export function stripClientEmailSuffix(name) {
+	if (!name || typeof name !== 'string') return name;
+	const m = name.match(/^(.+-[HTXW](?:-(?:家宽|ISP))?)-(?!(?:ISP|家宽)$)[A-Za-z0-9]+$/);
+	return m ? m[1] : name;
+}
+
 export function parseUrlParams(url) {
 	const [, rest] = url.split('://');
 	const [addressPart, ...remainingParts] = rest.split('?');
@@ -283,7 +292,7 @@ export function parseUrlParams(url) {
 		name = decodeURIComponent(name);
 	} catch (error) { };
 
-	return { addressPart, params, name };
+	return { addressPart, params, name: stripClientEmailSuffix(name) };
 }
 
 export function createTlsConfig(params) {
