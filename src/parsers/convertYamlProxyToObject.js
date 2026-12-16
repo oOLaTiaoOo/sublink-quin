@@ -49,6 +49,10 @@ export function convertYamlProxyToObject(p) {
                     const h2 = p['h2-opts'] || {};
                     return { type: 'h2', path: h2.path, host: h2.host };
                 }
+                if (net === 'xhttp') {
+                    const x = p['xhttp-opts'] || {};
+                    return { type: 'xhttp', path: x.path, host: x.host, mode: x.mode };
+                }
                 return undefined;
             })();
             return {
@@ -105,6 +109,10 @@ export function convertYamlProxyToObject(p) {
                     const h2 = p['h2-opts'] || {};
                     return { type: 'h2', path: h2.path, host: h2.host };
                 }
+                if (net === 'xhttp') {
+                    const x = p['xhttp-opts'] || {};
+                    return { type: 'xhttp', path: x.path, host: x.host, mode: x.mode };
+                }
                 return undefined;
             })();
             return {
@@ -159,6 +167,10 @@ export function convertYamlProxyToObject(p) {
                 if (net === 'h2') {
                     const h2 = p['h2-opts'] || {};
                     return { type: 'h2', path: h2.path, host: h2.host };
+                }
+                if (net === 'xhttp') {
+                    const x = p['xhttp-opts'] || {};
+                    return { type: 'xhttp', path: x.path, host: x.host, mode: x.mode };
                 }
                 return undefined;
             })();

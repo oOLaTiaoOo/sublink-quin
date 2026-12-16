@@ -178,6 +178,13 @@ export class ClashConfigBuilder extends BaseConfigBuilder {
                             'grpc-service-name': proxy.transport.service_name
                         }
                         : undefined,
+                    'xhttp-opts': proxy.transport?.type === 'xhttp'
+                        ? {
+                            path: proxy.transport.path,
+                            host: proxy.transport.host ?? proxy.transport.headers?.host,
+                            ...(proxy.transport.mode ? { mode: proxy.transport.mode } : {})
+                        }
+                        : undefined,
                     'h2-opts': proxy.transport?.type === 'h2'
                         ? {
                             path: proxy.transport.path,
@@ -209,6 +216,13 @@ export class ClashConfigBuilder extends BaseConfigBuilder {
                     'grpc-opts': proxy.transport?.type === 'grpc' ? {
                         'grpc-service-name': proxy.transport.service_name,
                     } : undefined,
+                    'xhttp-opts': proxy.transport?.type === 'xhttp'
+                        ? {
+                            path: proxy.transport.path,
+                            host: proxy.transport.host ?? proxy.transport.headers?.host,
+                            ...(proxy.transport.mode ? { mode: proxy.transport.mode } : {})
+                        }
+                        : undefined,
                     tfo: proxy.tcp_fast_open,
                     'skip-cert-verify': !!proxy.tls?.insecure,
                     udp: getClashUdpValue(proxy),
@@ -259,6 +273,13 @@ export class ClashConfigBuilder extends BaseConfigBuilder {
                     'grpc-opts': proxy.transport?.type === 'grpc' ? {
                         'grpc-service-name': proxy.transport.service_name,
                     } : undefined,
+                    'xhttp-opts': proxy.transport?.type === 'xhttp'
+                        ? {
+                            path: proxy.transport.path,
+                            host: proxy.transport.host ?? proxy.transport.headers?.host,
+                            ...(proxy.transport.mode ? { mode: proxy.transport.mode } : {})
+                        }
+                        : undefined,
                     tfo: proxy.tcp_fast_open,
                     'skip-cert-verify': !!proxy.tls?.insecure,
                     ...(proxy.alpn ? { alpn: proxy.alpn } : {}),

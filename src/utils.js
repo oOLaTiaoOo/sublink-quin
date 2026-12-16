@@ -316,6 +316,10 @@ export function createTransportConfig(params) {
 		...(params.host && { 'headers': { 'host': params.host } }),
 		...(params.type === 'grpc' && {
 			service_name: params.serviceName ?? undefined,
+		}),
+		...(params.type === 'xhttp' && {
+			host: params.host ?? undefined,
+			mode: params.mode ?? undefined,
 		})
 	};
 }
